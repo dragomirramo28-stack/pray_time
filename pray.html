@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pray Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dusk:#3B2667;
+    --dusk-deep:#241147;
+    --pink:#FF6F91;
+    --amber:#FFC93C;
+    --teal:#3EC1D3;
+    --cream:#FFF9F0;
+    --ink:#2B1B4C;
+    --ink-soft:#5B4B7A;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--dusk-deep) 0%,var(--dusk) 35%,var(--pink) 75%,var(--amber) 100%);
+    background-size:100% 220%;
+    animation:sky 24s ease-in-out infinite alternate;
+    overflow-x:hidden;
+    position:relative;
+  }
+  @keyframes sky{
+    0%{background-position:0% 0%;}
+    100%{background-position:0% 100%;}
+  }
+  .glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:.55;
+    pointer-events:none;
+    animation:float 14s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0px) scale(1);}
+    50%{transform:translateY(-26px) scale(1.08);}
+  }
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    padding:22px 18px 100px;
+    position:relative;
+    z-index:2;
+  }
+  header.top{
+    text-align:center;
+    padding:18px 0 8px;
+    color:var(--cream);
+  }
+  header.top h1{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:2rem;
+    margin:0 0 2px;
+    letter-spacing:.5px;
+  }
+  header.top p{
+    margin:0;
+    font-size:.85rem;
+    opacity:.85;
+    font-weight:600;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+  }
+  .card{
+    background:var(--cream);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    box-shadow:0 14px 34px rgba(36,17,71,.35);
+    margin-top:18px;
+  }
+  .verse-label{
+    display:inline-block;
+    background:linear-gradient(100deg,var(--pink),var(--amber));
+    color:#fff;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:12px;
+  }
+  .verse-text{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.28rem;
+    line-height:1.5;
+    margin:0 0 8px;
+  }
+  .verse-ref{
+    font-weight:800;
+    color:var(--pink);
+    font-size:.95rem;
+    margin-bottom:14px;
+  }
+  .verse-explain{
+    font-size:.94rem;
+    line-height:1.55;
+    color:var(--ink-soft);
+    border-top:1px dashed #e2d8c8;
+    padding-top:12px;
+  }
+  .row-btns{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  button, a.btn-ghost, a.btn-primary, a.btn-big{
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    border:none;
+    cursor:pointer;
+    border-radius:999px;
+    padding:12px 18px;
+    font-size:.92rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+  }
+  button:active, a.btn-ghost:active, a.btn-primary:active, a.btn-big:active{transform:scale(.96);}
+  .btn-ghost{
+    background:#fff;
+    color:var(--ink);
+    border:2px solid #ecdfca;
+  }
+  .btn-primary{
+    background:linear-gradient(100deg,var(--teal),#2fa9ba);
+    color:#fff;
+    box-shadow:0 8px 18px rgba(62,193,211,.45);
+    flex:1;
+  }
+  .btn-big{
+    display:block;
+    width:100%;
+    text-align:center;
+    margin-top:20px;
+    padding:16px;
+    font-size:1.05rem;
+    background:linear-gradient(100deg,var(--pink),var(--amber));
+    color:#fff;
+    box-shadow:0 10px 22px rgba(255,111,145,.4);
+  }
+
+  /* Tabs */
+  nav.tabs{
+    position:fixed;
+    bottom:16px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(440px,92%);
+    background:rgba(36,17,71,.85);
+    backdrop-filter:blur(6px);
+    border-radius:999px;
+    display:flex;
+    padding:6px;
+    z-index:10;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+  nav.tabs button{
+    flex:1;
+    background:transparent;
+    color:#e7ddf5;
+    font-size:.82rem;
+    padding:10px 6px;
+    border-radius:999px;
+  }
+  nav.tabs button.active{
+    background:var(--cream);
+    color:var(--ink);
+  }
+
+  .view{display:none;}
+  .view.active{display:block;}
+
+  /* Timer */
+  .timer-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:10px 0 6px;
+  }
+  .ring-holder{position:relative;width:250px;height:250px;margin:6px auto 4px;}
+  svg{transform:rotate(-90deg);}
+  .ring-bg{fill:none;stroke:rgba(255,255,255,.25);stroke-width:14;}
+  .ring-fg{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset .3s linear, stroke .3s linear;}
+  .ring-time{
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    color:#fff;
+  }
+  .ring-time .num{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:700;}
+  .ring-time .lbl{font-size:.8rem;opacity:.85;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+
+  .dur-chips{display:flex;gap:8px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap;}
+  .chip{
+    background:rgba(255,255,255,.18);
+    color:#fff;
+    border:2px solid rgba(255,255,255,.35);
+    font-weight:800;
+    padding:8px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:.85rem;
+  }
+  .chip.active{background:var(--cream);color:var(--ink);border-color:var(--cream);}
+
+  .breathe{
+    text-align:center;
+    color:#fce9f0;
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:1.05rem;
+    margin:14px 0 6px;
+    min-height:1.4em;
+  }
+
+  .timer-controls{display:flex;gap:12px;margin-top:14px;width:100%;justify-content:center;}
+
+  .prayer-focus{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.3);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:16px 18px;
+    margin-top:20px;
+    font-size:.92rem;
+    line-height:1.5;
+  }
+  .prayer-focus b{color:var(--amber);}
+
+  .done-box{
+    text-align:center;
+    color:#fff;
+    padding:10px 0;
+  }
+  .done-box h2{font-family:'Fraunces',serif;font-size:1.7rem;margin-bottom:6px;}
+
+  /* Biblia tab */
+  .theme-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;}
+  .theme-chips .chip{white-space:nowrap;background:rgba(255,255,255,.9);color:var(--ink);border-color:transparent;}
+  .theme-chips .chip.active{background:linear-gradient(100deg,var(--pink),var(--amber));color:#fff;}
+  .bible-item{
+    background:var(--cream);
+    border-radius:16px;
+    padding:16px 16px;
+    margin-bottom:12px;
+    box-shadow:0 8px 18px rgba(36,17,71,.22);
+  }
+  .bible-item .ref{font-weight:800;color:var(--teal);font-size:.85rem;margin-bottom:4px;}
+  .bible-item .txt{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;line-height:1.45;margin-bottom:8px;}
+  .bible-item .exp{font-size:.86rem;color:var(--ink-soft);display:none;line-height:1.5;padding-top:8px;border-top:1px dashed #e2d8c8;}
+  .bible-item .exp.show{display:block;}
+  .bible-item .actions{display:flex;gap:8px;margin-top:10px;}
+  .bible-item .actions button{font-size:.78rem;padding:8px 14px;}
+  .small-ghost{background:#fff;color:var(--ink);border:2px solid #ecdfca;}
+  .small-use{background:var(--teal);color:#fff;}
+
+  .search-box{
+    width:100%;
+    padding:12px 16px;
+    border-radius:999px;
+    border:none;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    margin-bottom:12px;
+    background:rgba(255,255,255,.92);
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" id="glow1" style="width:180px;height:180px;background:var(--amber);top:8%;left:70%;"></div>
+<div class="glow" id="glow2" style="width:140px;height:140px;background:var(--teal);top:60%;left:8%;animation-delay:3s;"></div>
+<div class="glow" id="glow3" style="width:100px;height:100px;background:var(--pink);top:80%;left:75%;animation-delay:6s;"></div>
+
+<div class="app">
+  <header class="top">
+    <h1>Pray Time</h1>
+    <p>Lumină pentru fiecare zi</p>
+  </header>
+
+  <!-- ACASA -->
+  <div class="view active" id="view-home">
+    <div class="card">
+      <span class="verse-label">Versetul zilei</span>
+      <p class="verse-text" id="home-verse-text">"Domnul este aproape de cei cu inima zdrobită și mântuiește pe cei cu duhul mâhnit."</p>
+      <div class="verse-ref" id="home-verse-ref">Psalmi 34:18</div>
+      <div class="verse-explain" id="home-verse-explain">
+        Oricât ai fi de obosit sau frământat astăzi, nu ești singur. Înainte să vorbești tu, El deja e aproape. Aceste 5 minute nu sunt ca să "reușești" ceva, ci ca să te oprești și să-ți amintești asta.
+      </div>
+      <div class="row-btns">
+        <button class="btn-ghost" onclick="newHomeVerse()">🔄 Alt verset</button>
+      </div>
+      <button class="btn-big" onclick="goTab('prayer')">🙏 Începe rugăciunea</button>
+    </div>
+  </div>
+
+  <!-- RUGACIUNE / TIMER -->
+  <div class="view" id="view-prayer">
+    <div class="timer-wrap">
+      <div class="dur-chips" id="dur-chips">
+        <div class="chip" data-min="3" onclick="setDuration(3)">3 min</div>
+        <div class="chip active" data-min="5" onclick="setDuration(5)">5 min</div>
+        <div class="chip" data-min="10" onclick="setDuration(10)">10 min</div>
+      </div>
+
+      <div class="ring-holder">
+        <svg width="250" height="250" viewBox="0 0 250 250">
+          <circle class="ring-bg" cx="125" cy="125" r="108"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="125" cy="125" r="108" stroke="var(--amber)"></circle>
+        </svg>
+        <div class="ring-time">
+          <div class="num" id="ring-num">05:00</div>
+          <div class="lbl" id="ring-lbl">gata de start</div>
+        </div>
+      </div>
+
+      <div class="breathe" id="breathe-text"></div>
+
+      <div class="timer-controls">
+        <button class="btn-primary" id="startBtn" onclick="toggleTimer()">Start</button>
+        <button class="btn-ghost" onclick="resetTimer()">Reset</button>
+      </div>
+
+      <div class="timer-controls" style="margin-top:10px;">
+        <a class="btn-ghost" href="https://www.youtube.com/results?search_query=upbeat+instrumental+christian+worship+songs" target="_blank" rel="noopener">▶️ Caută pe YouTube</a>
+      </div>
+
+      <div class="prayer-focus" id="prayer-focus-box">
+        <b>Pe ce te poți concentra:</b> Mulțumire · Iertare · Cereri pentru cei dragi · Ascultare în liniște
+      </div>
+    </div>
+  </div>
+
+  <!-- BIBLIA -->
+  <div class="view" id="view-bible">
+    <input class="search-box" id="bibleSearch" placeholder="🔍 Caută în versete (ex: pace, frică, familie)" oninput="renderBible()">
+    <div class="theme-chips" id="theme-chips"></div>
+    <div id="bible-list"></div>
+  </div>
+
+  <nav class="tabs">
+    <button class="active" onclick="goTab('home')" id="tab-home">🏠 Acasă</button>
+    <button onclick="goTab('prayer')" id="tab-prayer">⏱ Rugăciune</button>
+    <button onclick="goTab('bible')" id="tab-bible">📖 Biblia</button>
+  </nav>
+</div>
+
+<script>
+/* ---------- DATE VERSETE (colecție curată, nu Biblia integrală) ---------- */
+const verses = [
+  {ref:"Psalmi 34:18", theme:"Mângâiere", text:"Domnul este aproape de cei cu inima zdrobită și mântuiește pe cei cu duhul mâhnit.",
+   explain:"Oricât ai fi de obosit sau frământat astăzi, nu ești singur. Înainte să vorbești tu, El deja e aproape."},
+  {ref:"2 Corinteni 1:3-4", theme:"Mângâiere", text:"Binecuvântat să fie Dumnezeu... care ne mângâie în toate necazurile noastre, pentru ca... să putem mângâia pe cei ce se află în orice necaz.",
+   explain:"Mângâierea primită nu se oprește la tine — poate deveni ceva pe care îl oferi mai departe cuiva drag."},
+  {ref:"Psalmi 147:3", theme:"Mângâiere", text:"El tămăduiește pe cei cu inima zdrobită, și le leagă rănile.",
+   explain:"Vindecarea rănilor sufletești nu e instant, dar e reală — Dumnezeu lucrează la ea, ca un doctor răbdător."},
+  {ref:"Isaia 40:1", theme:"Mângâiere", text:"Mângâiați, mângâiați pe poporul Meu, zice Dumnezeul vostru.",
+   explain:"Mângâierea nu e un moft — Dumnezeu o poruncește, semn că o consideră o nevoie reală, nu un lux."},
+  {ref:"Matei 5:4", theme:"Mângâiere", text:"Ferice de cei ce plâng, căci ei vor fi mângâiați!",
+   explain:"Nu trebuie să te prefaci puternic/ă în rugăciune. Lacrimile aduse sincer sunt exact locul unde vine mângâierea."},
+  {ref:"Psalmi 23:4", theme:"Mângâiere", text:"Chiar dacă ar fi să umblu prin valea umbrei morții, nu mă tem de niciun rău, căci Tu ești cu mine.",
+   explain:"Mângâierea nu vine din evitarea văii grele, ci din a ști cine merge alături de tine prin ea."},
+  {ref:"Ioan 14:18", theme:"Mângâiere", text:"Nu vă voi lăsa orfani, Mă voi întoarce la voi.",
+   explain:"Un cuvânt bun pentru zilele de singurătate — promisiunea Lui nu e distanță, ci revenire și prezență."},
+  {ref:"Psalmi 73:26", theme:"Mângâiere", text:"Carnea și inima pot să mi se prăpădească, dar stânca inimii mele și partea mea de moștenire este Dumnezeu, pe vecie.",
+   explain:"Chiar și când puterile tale slăbesc, acest verset spune că El rămâne stabil, dincolo de cât de tare te simți tu."},
+  {ref:"Filipeni 4:6-7", theme:"Pace", text:"Nu vă îngrijorați de nimic, ci în orice lucru aduceți cererile voastre la cunoștința lui Dumnezeu, prin rugăciuni... și pacea lui Dumnezeu... vă va păzi inimile.",
+   explain:"Rugăciunea nu e o listă de nevoi trimisă în gol — e schimbul îngrijorării cu o pace pe care nu ți-o poți da singur."},
+  {ref:"Ioan 14:27", theme:"Pace", text:"Vă las pacea, vă dau pacea Mea. Nu v-o dau cum o dă lumea. Să nu vi se tulbure inima, nici să nu se înspăimânte.",
+   explain:"Pacea pe care o oferă Isus nu depinde de circumstanțe liniștite — e o pace care rămâne chiar și în mijlocul agitației."},
+  {ref:"Isaia 26:3", theme:"Pace", text:"Celui cu inima tare Tu îi chezeuiești pacea, pacea, căci se încrede în Tine.",
+   explain:"Pacea nu vine din a avea toate răspunsurile, ci din a-ți ține gândul îndreptat spre Dumnezeu."},
+  {ref:"Romani 5:1", theme:"Pace", text:"Fiindcă deci suntem socotiți neprihăniți, prin credință, avem pace cu Dumnezeu, prin Domnul nostru Isus Hristos.",
+   explain:"Pacea începe cu relația ta cu Dumnezeu — restul păcilor (interioară, cu alții) cresc de acolo."},
+  {ref:"Psalmi 29:11", theme:"Pace", text:"Domnul va da tărie poporului Său; Domnul va binecuvânta pe poporul Său cu pace.",
+   explain:"Pacea nu e doar o stare de spirit — e ceva ce Dumnezeu dă activ, ca un dar, nu doar ca o absență a problemelor."},
+  {ref:"Filipeni 4:9", theme:"Pace", text:"Faceți ce ați învățat... și Dumnezeul păcii va fi cu voi.",
+   explain:"Pacea lui Dumnezeu nu e doar de simțit, ci de trăit — vine împreună cu prezența Lui, nu separat de ea."},
+  {ref:"Ioan 16:33", theme:"Pace", text:"V-am spus aceste lucruri ca să aveți pace în Mine. În lume veți avea necazuri, dar îndrăzniți, Eu am biruit lumea.",
+   explain:"Pacea creștină nu neagă greutățile — le privește în față știind că bătălia finală e deja câștigată."},
+  {ref:"Psalmi 4:8", theme:"Pace", text:"Eu mă culc și adorm în pace, căci numai Tu, Doamne, îmi dai liniște deplină în locuința mea.",
+   explain:"Un vers bun de rostit seara — pacea de a adormi știind că nu tu porți singur/ă grija nopții."},
+  {ref:"Ieremia 29:11", theme:"Speranță", text:"Căci Eu știu gândurile pe care le am cu privire la voi... gânduri de pace și nu de nenorocire, ca să vă dau un viitor și o nădejde.",
+   explain:"Chiar dacă azi lucrurile par neclare, ai un Dumnezeu care lucrează spre bine, nu împotriva ta."},
+  {ref:"Romani 15:13", theme:"Speranță", text:"Dumnezeul nădejdii să vă umple de toată bucuria și pacea pe care o dă credința, pentru ca să fiți tari în nădejde, prin puterea Duhului Sfânt.",
+   explain:"Speranța nu e optimism forțat — e un dar pe care Duhul Sfânt îl construiește în tine, treptat."},
+  {ref:"Isaia 40:31", theme:"Speranță", text:"Cei ce nădăjduiesc în Domnul își înnoiesc puterea, ei zboară ca vulturii; aleargă, și nu obosesc.",
+   explain:"Când te simți epuizat/ă, speranța nu e o presiune de a face mai mult, ci un loc din care primești putere nouă."},
+  {ref:"Plângeri 3:22-23", theme:"Speranță", text:"Îndurările Domnului nu s-au sfârșit, se înnoiesc în fiecare dimineață; mare este credincioșia Ta!",
+   explain:"Oricât de grea a fost ieri, azi începe cu îndurare proaspătă, nu cu ce a rămas de ieri."},
+  {ref:"Psalmi 42:11", theme:"Speranță", text:"Pentru ce te mâhnești, suflete, și gemi înăuntrul meu? Nădăjduiește în Dumnezeu, căci iarăși Îl voi lăuda.",
+   explain:"E în regulă să vorbești cu tine însuți/însăți în rugăciune și să-ți amintești, deliberat, unde stă speranța ta."},
+  {ref:"Evrei 11:1", theme:"Speranță", text:"Credința este o încredere neclintită în lucrurile nădăjduite, o puternică încredințare despre lucrurile care nu se văd.",
+   explain:"Speranța biblică nu e „poate se întâmplă” — e o încredere fermă, chiar înainte de a vedea rezultatul."},
+  {ref:"Romani 8:24-25", theme:"Speranță", text:"Căci în nădejdea aceasta am fost mântuiți... Dar, dacă nădăjduim ce nu vedem, atunci așteptăm în răbdare.",
+   explain:"Speranța merge mână în mână cu răbdarea — nu trebuie să vezi imediat răspunsul ca să continui să crezi."},
+  {ref:"Psalmi 130:5", theme:"Speranță", text:"Eu nădăjduiesc în Domnul, sufletul meu nădăjduiește, și aștept făgăduința Lui.",
+   explain:"A aștepta cu speranță e diferit de a aștepta cu resemnare — unul te ține conectat/ă, celălalt te epuizează."},
+  {ref:"Isaia 41:10", theme:"Curaj", text:"Nu te teme, căci Eu sunt cu tine; nu te uita cu îngrijorare, căci Eu sunt Dumnezeul tău; Eu te întăresc.",
+   explain:"Curajul nu vine din faptul că nu mai simți frică, ci din faptul că nu o duci singur/ă."},
+  {ref:"Iosua 1:9", theme:"Curaj", text:"Întărește-te și îmbărbătează-te! Nu te înspăimânta și nu te îngrozi, căci Domnul, Dumnezeul tău, este cu tine oriunde vei merge.",
+   explain:"Curajul e adesea o poruncă, nu un sentiment care apare de la sine — alegi să fii tare, chiar dacă nu simți asta încă."},
+  {ref:"Deuteronom 31:6", theme:"Curaj", text:"Fiți tari și curajoși, nu vă temeți și nu vă înspăimântați... căci Domnul, Dumnezeul tău, va merge El Însuși cu tine.",
+   explain:"Un vers bun de rostit înainte de ceva ce te sperie — o conversație grea, o decizie, o schimbare."},
+  {ref:"2 Timotei 1:7", theme:"Curaj", text:"Căci Dumnezeu nu ne-a dat un duh de frică, ci de putere, de dragoste și de chibzuință.",
+   explain:"Dacă simți frică apăsătoare, acest verset spune clar: aceea nu vine de la Dumnezeu, deci poți s-o predai în rugăciune."},
+  {ref:"Psalmi 27:1", theme:"Curaj", text:"Domnul este lumina și mântuirea mea: de cine să mă tem? Domnul este sprijinitorul vieții mele: de cine să-mi fie frică?",
+   explain:"Curajul creștin pune întrebarea invers: nu „ce mă amenință”, ci „cine mă apără”."},
+  {ref:"1 Corinteni 16:13", theme:"Curaj", text:"Vegheați, fiți tari în credință, fiți oameni, întăriți-vă!",
+   explain:"Curajul se antrenează, ca un mușchi — prin alegeri mici, repetate, nu doar în momentele mari."},
+  {ref:"Psalmi 56:3", theme:"Curaj", text:"Ori de câte ori mă tem, eu mă încred în Tine.",
+   explain:"Nu trebuie să elimini complet frica înainte de a te ruga — poți aduce frica exact așa cum e, în rugăciune."},
+  {ref:"Efeseni 6:10", theme:"Curaj", text:"Încolo, fraților, întăriți-vă în Domnul și în puterea tăriei Lui.",
+   explain:"Puterea de care ai nevoie azi nu trebuie găsită în tine — o primești, prin conectare cu El."},
+  {ref:"Matei 11:28", theme:"Odihnă", text:"Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.",
+   explain:"Aceste 5 minute sunt o invitație, nu o obligație bifată. Poți lăsa jos povara pentru puțin."},
+  {ref:"Matei 11:29-30", theme:"Odihnă", text:"Luați jugul Meu asupra voastră... căci jugul Meu este bun, și sarcina Mea este ușoară.",
+   explain:"Odihna nu înseamnă să nu mai faci nimic, ci să porți lucrurile împreună cu El, nu singur/ă."},
+  {ref:"Psalmi 23:2", theme:"Odihnă", text:"Mă paște în pășuni verzi și mă duce la ape de odihnă.",
+   explain:"Dumnezeu nu doar îngăduie odihna, ci te conduce activ spre ea — ca un păstor bun."},
+  {ref:"Exod 33:14", theme:"Odihnă", text:"Fața Mea va merge cu tine, și îți voi da odihnă.",
+   explain:"Odihna adevărată vine din prezența Lui, nu doar din absența activității sau a grijilor."},
+  {ref:"Psalmi 116:7", theme:"Odihnă", text:"Întoarce-te, suflete, la odihna ta, căci Domnul ți-a făcut bine.",
+   explain:"Uneori odihna e o alegere de a te întoarce, nu ceva ce așteaptă să vină la tine."},
+  {ref:"Evrei 4:9-10", theme:"Odihnă", text:"Rămâne deci o odihnă ca cea de Sabat pentru poporul lui Dumnezeu... cine intră în odihna Lui se odihnește și el de lucrările lui.",
+   explain:"Odihna spirituală înseamnă și să încetezi să te „lupți” să meriți dragostea lui Dumnezeu prin fapte."},
+  {ref:"Marcu 6:31", theme:"Odihnă", text:"Veniți singuri la o parte, într-un loc pustiu, și odihniți-vă puțin!",
+   explain:"Chiar Isus a spus asta ucenicilor Lui obosiți — odihna nu e lene, e nevoie recunoscută de El Însuși."},
+  {ref:"Psalmi 62:5", theme:"Odihnă", text:"Da, suflete, încrede-te în Dumnezeu, căci de la El îmi vine nădejdea.",
+   explain:"Odihna reală vine din încredere, nu din a avea totul rezolvat sau sub control."},
+  {ref:"Psalmi 46:10", theme:"Liniște", text:"Opriți-vă și să știți că Eu sunt Dumnezeu.",
+   explain:"Uneori rugăciunea nu înseamnă să vorbești mult, ci să te oprești și să asculți."},
+  {ref:"Marcu 4:39", theme:"Liniște", text:"S-a sculat, a certat vântul, și a zis mării: Taci! Fără cuvinte! Și vântul s-a oprit, și s-a făcut o mare liniște.",
+   explain:"Liniștea pe care o cauți în aceste 5 minute e aceeași putere care a liniștit o furtună reală."},
+  {ref:"Isaia 30:15", theme:"Liniște", text:"În liniște și odihnă va fi mântuirea voastră, în seninătate și încredere va fi tăria voastră.",
+   explain:"Tăria nu vine mereu din agitație și efort, ci uneori tocmai din a te opri și a te liniști."},
+  {ref:"Psalmi 131:2", theme:"Liniște", text:"Am liniștit și am potolit sufletul, ca un copil înțărcat pe lângă mama lui; da, sufletul meu este ca un copil înțărcat.",
+   explain:"Liniștea sufletească se învață, ca un copil care se calmează treptat lângă cineva de încredere."},
+  {ref:"1 Regi 19:12", theme:"Liniște", text:"Și după cutremur, a venit un foc... Și după foc, a venit un glas blând și subțire.",
+   explain:"Dumnezeu nu vorbește mereu prin lucruri spectaculoase — uneori trebuie liniște ca să-I auzi glasul blând."},
+  {ref:"Psalmi 62:1", theme:"Liniște", text:"Da, numai în Dumnezeu mi se încrede sufletul; de la El îmi vine mântuirea.",
+   explain:"Liniștea autentică vine dintr-un loc de încredere, nu din absența temporară a problemelor."},
+  {ref:"Plângeri 3:26", theme:"Liniște", text:"Bine este să aștepți în tăcere ajutorul Domnului.",
+   explain:"Așteptarea tăcută nu e pasivitate — e o formă activă de încredere."},
+  {ref:"Habacuc 2:20", theme:"Liniște", text:"Domnul este în Templul Lui cel sfânt. Tot pământul să tacă înaintea Lui!",
+   explain:"Un vers bun pentru primele clipe ale timerului — o invitație simplă să taci și să fii prezent/ă."},
+  {ref:"Romani 8:26", theme:"Ajutor", text:"Duhul... ne ajută în slăbiciunea noastră; căci nu știm cum trebuie să ne rugăm, dar Însuși Duhul mijlocește pentru noi.",
+   explain:"Nu trebuie să ai cuvintele perfecte. Nici măcar nu ești singur/ă în felul cum te rogi."},
+  {ref:"Psalmi 46:1", theme:"Ajutor", text:"Dumnezeu este adăpostul și sprijinul nostru, un ajutor care nu lipsește niciodată în nevoi.",
+   explain:"Ajutorul Lui nu e ocazional — Biblia spune „niciodată”, nu „de obicei”."},
+  {ref:"Psalmi 121:1-2", theme:"Ajutor", text:"Îmi ridic ochii spre munți... De unde-mi vine ajutorul? Ajutorul îmi vine de la Domnul, care a făcut cerurile și pământul.",
+   explain:"Când nu știi încotro să te uiți pentru ajutor, acest verset îți dă un răspuns direct: în sus, spre El."},
+  {ref:"Evrei 4:16", theme:"Ajutor", text:"Să ne apropiem... de scaunul harului, ca să căpătăm îndurare și să găsim har, pentru ca să fim ajutați la vreme de nevoie.",
+   explain:"Nu trebuie să te „califici” pentru ajutorul lui Dumnezeu — poți veni cu îndrăzneală, exact cum ești."},
+  {ref:"Isaia 41:13", theme:"Ajutor", text:"Căci Eu, Domnul, Dumnezeul tău, te apuc de mâna dreaptă și-ți zic: Nu te teme, Eu îți vin în ajutor.",
+   explain:"Imaginea aceasta — mâna Lui pe mâna ta — e un gând bun de ținut în minte în momentele grele."},
+  {ref:"2 Corinteni 12:9", theme:"Ajutor", text:"Harul Meu îți este de ajuns; căci puterea Mea în slăbiciune este făcută desăvârșită.",
+   explain:"Nu trebuie să ceri ajutor doar când ești puternic/ă — slăbiciunea recunoscută e chiar locul unde El lucrează."},
+  {ref:"Psalmi 34:17", theme:"Ajutor", text:"Când strigă cei fără prihană, Domnul aude, și-i scapă din toate necazurile lor.",
+   explain:"Nu trebuie să „meriți” un răspuns perfect ca să strigi după ajutor — poți striga oricând."},
+  {ref:"Psalmi 118:6", theme:"Ajutor", text:"Domnul este de partea mea, nu mă tem de nimic: ce pot să-mi facă niște oameni?",
+   explain:"Când te simți vulnerabil/ă în fața unor oameni sau situații, acest verset reamintește de partea cui ești."},
+  {ref:"Coloseni 3:15", theme:"Mulțumire", text:"Pacea lui Hristos... să stăpânească în inimile voastre... Și fiți recunoscători.",
+   explain:"Un mod simplu de a începe rugăciunea: numește 3 lucruri pentru care ești recunoscător azi."},
+  {ref:"1 Tesaloniceni 5:16-18", theme:"Mulțumire", text:"Bucurați-vă întotdeauna. Rugați-vă neîncetat. Mulțumiți lui Dumnezeu pentru toate lucrurile.",
+   explain:"Mulțumirea „pentru toate” nu înseamnă că totul e ușor, ci că alegi să cauți binele chiar și în zile grele."},
+  {ref:"Psalmi 100:4", theme:"Mulțumire", text:"Intrați cu laude pe porțile Lui, intrați cu cântări în curțile Lui! Lăudați-L și binecuvântați-I Numele!",
+   explain:"Poți începe cele 5 minute nu cu o cerere, ci cu o simplă mulțumire — schimbă tonul întregii rugăciuni."},
+  {ref:"Psalmi 107:1", theme:"Mulțumire", text:"Lăudați pe Domnul, căci este bun, căci în veac ține îndurarea Lui!",
+   explain:"Un vers simplu de repetat când nu știi cu ce cuvinte să începi rugăciunea."},
+  {ref:"Efeseni 5:20", theme:"Mulțumire", text:"Mulțumiți totdeauna lui Dumnezeu Tatăl, pentru toate lucrurile, în Numele Domnului nostru Isus Hristos.",
+   explain:"Mulțumirea constantă schimbă felul în care privești ziua — de la „ce-mi lipsește” la „ce am primit”."},
+  {ref:"Psalmi 9:1", theme:"Mulțumire", text:"Voi lăuda pe Domnul din toată inima mea, voi istorisi toate minunile Lui.",
+   explain:"Un mod bun de a începe: amintește-ți un lucru concret pe care Dumnezeu l-a făcut pentru tine recent."},
+  {ref:"Psalmi 118:24", theme:"Mulțumire", text:"Aceasta este ziua pe care a făcut-o Domnul; să ne bucurăm și să ne veselim în ea!",
+   explain:"Ziua de azi, oricât de obișnuită, e un dar. Poți mulțumi pentru ea înainte să știi cum va decurge."},
+  {ref:"Psalmi 95:2", theme:"Mulțumire", text:"Să mergem înaintea Lui cu laude, să facem să răsune cântece în cinstea Lui!",
+   explain:"Mulțumirea nu trebuie să fie tăcută sau formală — poate fi bucuroasă, chiar zgomotoasă în inima ta."},
+  {ref:"2 Corinteni 9:15", theme:"Mulțumire", text:"Mulțumiri fie aduse lui Dumnezeu pentru darul Lui nespus de mare!",
+   explain:"Uneori cel mai simplu răspuns la tot ce nu poți explica sau merita e doar „mulțumesc”."},
+  {ref:"Psalmi 92:1", theme:"Mulțumire", text:"Frumos este să lăudăm pe Domnul... să vestim dimineața bunătatea Ta și noaptea credincioșia Ta.",
+   explain:"Un bun tipar pentru cele 5 minute: mulțumire dimineața pentru ce vine, mulțumire seara pentru ce a fost."},
+  {ref:"1 Cronici 16:34", theme:"Mulțumire", text:"Lăudați pe Domnul, căci este bun, căci îndurarea Lui ține în veac!",
+   explain:"Bunătatea lui Dumnezeu nu depinde de cum a fost ziua ta — rămâne aceeași indiferent de circumstanțe."},
+  {ref:"Evrei 13:15", theme:"Mulțumire", text:"Prin El, să aducem întotdeauna lui Dumnezeu o jertfă de laudă, adică rodul buzelor care mărturisesc Numele Lui.",
+   explain:"Mulțumirea rostită cu voce tare, chiar și în șoaptă, are o greutate diferită față de cea doar gândită."},
+  {ref:"Psalmi 34:1", theme:"Mulțumire", text:"Voi binecuvânta pe Domnul în orice vreme; lauda Lui va fi totdeauna în gura mea.",
+   explain:"„În orice vreme” include și zilele grele — mulțumirea nu așteaptă condiții perfecte."},
+  {ref:"Ioan 11:41", theme:"Mulțumire", text:"Tată, Îți mulțumesc că m-ai ascultat.",
+   explain:"Isus mulțumește înainte ca minunea să se vadă — poți mulțumi și tu pentru rugăciunea de azi, chiar înainte de răspuns."},
+  {ref:"Filipeni 4:11-13", theme:"Mulțumire", text:"M-am deprins să fiu mulțumit cu starea în care mă găsesc... pot totul în Hristos, care mă întărește.",
+   explain:"Mulțumirea nu e o reacție automată — e o deprindere, ceva ce înveți în timp, nu ceva ce simți dintotdeauna."},
+
+  {ref:"Ioan 3:16", theme:"Dragoste", text:"Fiindcă atât de mult a iubit Dumnezeu lumea, că a dat pe singurul Lui Fiu, pentru ca oricine crede în El să nu piară, ci să aibă viața veșnică.",
+   explain:"Punctul de plecare al oricărei rugăciuni: nu trebuie să câștigi dragostea lui Dumnezeu, ea a fost deja dăruită."},
+  {ref:"1 Ioan 4:19", theme:"Dragoste", text:"Noi Îl iubim pentru că El ne-a iubit întâi.",
+   explain:"Dragostea ta pentru Dumnezeu și pentru alții e mereu un răspuns, nu un efort de a merita ceva."},
+  {ref:"1 Corinteni 13:4-7", theme:"Dragoste", text:"Dragostea este îndelung răbdătoare, este plină de bunătate... nu se bucură de nelegiuire, ci se bucură de adevăr, acoperă totul, crede totul, nădăjduiește totul, suferă totul.",
+   explain:"Un bun „test” pentru rugăciune: înlocuiește cuvântul „dragoste” cu numele tău și vezi unde ai loc de creștere."},
+  {ref:"Ioan 13:34-35", theme:"Dragoste", text:"Vă dau o poruncă nouă: Să vă iubiți unii pe alții; cum v-am iubit Eu, așa să vă iubiți și voi unii pe alții.",
+   explain:"Rugăciunea pentru alții e adesea cel mai practic mod de a-i iubi, chiar și când ești departe de ei."},
+  {ref:"Romani 5:8", theme:"Dragoste", text:"Dar Dumnezeu Își arată dragostea față de noi prin faptul că, pe când eram noi încă păcătoși, Hristos a murit pentru noi.",
+   explain:"Nu trebuie să fii „suficient de bun” ca să te rogi. Dragostea a venit înainte de a merita-o."},
+  {ref:"1 Ioan 4:7-8", theme:"Dragoste", text:"Preaiubiților, să ne iubim unii pe alții, căci dragostea este de la Dumnezeu... Dumnezeu este dragoste.",
+   explain:"Dacă vrei să știi cum arată Dumnezeu, gândește-te la dragoste — nu invers."},
+  {ref:"1 Ioan 4:18", theme:"Dragoste", text:"În dragoste nu este frică; ci dragostea desăvârșită izgonește frica.",
+   explain:"Multe temeri din rugăciune (că nu ești suficient, că vei fi respins/ă) se topesc când te apropii, nu când te ferești."},
+  {ref:"Ioan 15:13", theme:"Dragoste", text:"Nu este mai mare dragoste decât să-și dea cineva viața pentru prietenii săi.",
+   explain:"Măsura dragostei lui Isus pentru tine nu e o vorbă frumoasă — e o jertfă reală, deja făcută."},
+  {ref:"Romani 8:38-39", theme:"Dragoste", text:"Nici moartea, nici viața... nicio altă făptură nu vor fi în stare să ne despartă de dragostea lui Dumnezeu.",
+   explain:"Orice ai simți azi — vinovăție, distanță, oboseală — nimic din toate acestea nu te scoate din dragostea Lui."},
+  {ref:"Deuteronom 6:5", theme:"Dragoste", text:"Să iubești pe Domnul, Dumnezeul tău, cu toată inima ta, cu tot sufletul tău și cu toată puterea ta.",
+   explain:"Rugăciunea nu e doar o cerere — e un exercițiu de a-ți orienta toată inima spre El, nu doar o parte din ea."},
+  {ref:"Matei 22:37-39", theme:"Dragoste", text:"Să iubești pe Domnul, Dumnezeul tău, cu toată inima ta... Iar a doua, asemenea ei: Să iubești pe aproapele tău ca pe tine însuți.",
+   explain:"Dragostea pentru Dumnezeu și dragostea pentru oameni nu sunt două teme separate — cresc împreună."},
+  {ref:"Sofonia 3:17", theme:"Dragoste", text:"Domnul, Dumnezeul tău, este în mijlocul tău, ca un viteaz care poate ajuta; se va bucura de tine cu mare bucurie, va tăcea în dragostea Lui.",
+   explain:"Dumnezeu nu doar te tolerează — Biblia spune că Se bucură de tine. Un gând bun de ținut minte în rugăciune."},
+  {ref:"Efeseni 3:17-19", theme:"Dragoste", text:"Să fiți înrădăcinați și întemeiați în dragoste, ca să puteți pricepe... care este lărgimea, lungimea, adâncimea și înălțimea dragostei lui Hristos.",
+   explain:"Dragostea lui Dumnezeu e mai mare decât poți înțelege complet — dar poți totuși să te rădăcinezi în ea, puțin câte puțin."},
+  {ref:"1 Petru 4:8", theme:"Dragoste", text:"Mai presus de toate, aveți o dragoste fierbinte unii pentru alții, căci dragostea acoperă o sumedenie de păcate.",
+   explain:"Dragostea practică, arătată zilnic celor din jur, e adesea cea mai vizibilă formă de rugăciune trăită."},
+  {ref:"Cântarea Cântărilor 8:7", theme:"Dragoste", text:"Nici multe ape n-ar putea stinge dragostea, nici râurile n-ar putea s-o înece.",
+   explain:"Dragostea autentică — a lui Dumnezeu față de tine, sau a ta față de cei dragi — rezistă chiar și în vremuri grele."},
+  {ref:"1 Ioan 1:9", theme:"Iertare", text:"Dacă ne mărturisim păcatele, El este credincios și drept, ca să ne ierte păcatele.",
+   explain:"Rugăciunea e și locul unde poți fi cinstit/ă fără teamă — nu trebuie să te prefaci că ești bine."},
+  {ref:"Matei 6:14-15", theme:"Iertare", text:"Dacă iertați oamenilor greșelile lor, și Tatăl vostru cel ceresc vă va ierta greșelile voastre.",
+   explain:"Iertarea nu e opțională — e legată direct de felul în care primim iertarea lui Dumnezeu. Greu, dar eliberator."},
+  {ref:"Efeseni 4:32", theme:"Iertare", text:"Fiți buni unii cu alții, miloși și iertați-vă unul pe altul, cum v-a iertat și Dumnezeu pe voi în Hristos.",
+   explain:"Modelul de iertare nu e „cât de mult a greșit” celălalt, ci cât de mult ai fost iertat/ă tu."},
+  {ref:"Coloseni 3:13", theme:"Iertare", text:"Îngăduiți-vă unii pe alții, și, dacă unul are pricină să se plângă de altul, iertați-vă unul pe altul.",
+   explain:"Iertarea e un exercițiu zilnic, nu un eveniment unic — mai ales cu cei cu care trăiești sau lucrezi îndeaproape."},
+  {ref:"Matei 18:21-22", theme:"Iertare", text:"Nu-ți zic până la șapte ori, ci până la șaptezeci de ori câte șapte.",
+   explain:"Isus nu pune o limită la iertare, ci arată că iertarea e un stil de viață, nu o listă bifată."},
+  {ref:"Luca 6:37", theme:"Iertare", text:"Nu judecați, și nu veți fi judecați; nu osândiți, și nu veți fi osândiți; iertați, și vi se va ierta.",
+   explain:"Felul în care tratezi greșelile altora tinde să se întoarcă spre felul în care primești iertarea pentru ale tale."},
+  {ref:"Marcu 11:25", theme:"Iertare", text:"Când stați în picioare de vă rugați, să iertați orice aveți împotriva cuiva, pentru ca și Tatăl vostru din ceruri să vă ierte greșelile voastre.",
+   explain:"Un pas practic pentru cele 5 minute: dacă îți vine cineva în minte cu care ești supărat/ă, adu-l în rugăciune chiar acum."},
+  {ref:"Psalmi 103:12", theme:"Iertare", text:"Cât este de departe răsăritul de apus, atât de depărtează El fărădelegile noastre de la noi.",
+   explain:"Iertarea lui Dumnezeu nu e parțială sau temporară — păcatul iertat e îndepărtat complet, nu doar acoperit."},
+  {ref:"Isaia 1:18", theme:"Iertare", text:"De vor fi păcatele voastre cum e cârmâzul, se vor face albe ca zăpada.",
+   explain:"Oricât de „pătată” ai simți că e conștiința ta, iertarea Lui nu lasă urme — schimbă complet culoarea."},
+  {ref:"Mica 7:18-19", theme:"Iertare", text:"Cine este un Dumnezeu ca Tine, care ierți nelegiuirea... Vei arunca în fundul mării toate păcatele lor.",
+   explain:"Un verset bun de rostit ca laudă, nu doar ca cerere — mulțumește pentru iertarea deja primită."},
+  {ref:"Ieremia 31:34", theme:"Iertare", text:"Căci le voi ierta nelegiuirea, și nu-Mi voi mai aduce aminte de păcatul lor.",
+   explain:"Dumnezeu nu doar iartă, ci alege să nu mai țină cont — un model greu de urmat, dar spre care poți tinde."},
+  {ref:"Psalmi 130:3-4", theme:"Iertare", text:"Dacă ai păstra, Doamne, aducerea aminte a nelegiuirilor... cine ar putea sta în picioare? Dar la Tine este iertare.",
+   explain:"Dacă simți că ai greșit prea mult ca să te rogi, acest verset spune exact contrariul: iertarea e motivul pentru care te poți apropia."},
+  {ref:"Luca 23:34", theme:"Iertare", text:"Tată, iartă-i, căci nu știu ce fac.",
+   explain:"Cuvintele lui Isus de pe cruce arată că iertarea poate veni chiar și înainte ca celălalt să-și ceară scuze."},
+  {ref:"Romani 8:1", theme:"Iertare", text:"Acum dar nu este nicio osândire pentru cei ce sunt în Hristos Isus.",
+   explain:"Dacă vinovăția te ține departe de rugăciune, acest verset e un răspuns direct la acel gând."},
+  {ref:"Efeseni 1:7", theme:"Iertare", text:"În El avem răscumpărarea, prin sângele Lui, iertarea păcatelor, după bogățiile harului Său.",
+   explain:"Iertarea nu e un gest mic — Biblia o descrie ca „bogății”, ceva generos, nu ceva acordat cu zgârcenie."},
+  {ref:"Psalmi 51:10", theme:"Pocăință", text:"Zidește în mine o inimă curată, Dumnezeule, pune în mine un duh nou și statornic!",
+   explain:"Pocăința nu e doar regret pentru o greșeală, ci o cerere sinceră ca Dumnezeu să schimbe ceva înăuntru, nu doar comportamentul de la suprafață."},
+  {ref:"Fapte 3:19", theme:"Pocăință", text:"Pocăiți-vă... ca să vi se șteargă păcatele, ca să vină de la Domnul vremurile de înviorare.",
+   explain:"Pocăința deschide ușa spre o schimbare reală — nu rămâi blocat/ă în aceeași greșeală, ci primești un nou început."},
+  {ref:"2 Cronici 7:14", theme:"Pocăință", text:"Dacă poporul Meu... se va smeri, se va ruga și va căuta Fața Mea, și se va abate de la căile lui rele... îl voi vindeca.",
+   explain:"Pocăința nu e doar personală — poate fi și o rugăciune pentru familie, echipă sau comunitate, nu doar pentru tine."},
+  {ref:"Luca 15:7", theme:"Pocăință", text:"Va fi mai multă bucurie în cer pentru un singur păcătos care se pocăiește, decât pentru nouăzeci și nouă de oameni neprihăniți.",
+   explain:"Pocăința nu e un moment de rușine în fața lui Dumnezeu — e un moment de bucurie pentru El. Vine să te primească, nu să te judece."},
+  {ref:"Isaia 55:7", theme:"Pocăință", text:"Să se lase cel rău de calea lui... și să se întoarcă la Domnul, care va avea milă de el.",
+   explain:"Oricât de departe ai simți că ai ajuns, întoarcerea e mereu posibilă — mila Lui nu are termen de expirare."},
+  {ref:"Ioel 2:13", theme:"Pocăință", text:"Sfâșiați-vă inimile, nu hainele, și întoarceți-vă la Domnul Dumnezeul vostru, căci El este milostiv și plin de îndurare.",
+   explain:"Pocăința adevărată e o schimbare a inimii, nu doar gesturi exterioare sau vinovăție trecătoare."},
+  {ref:"Psalmi 51:1-2", theme:"Pocăință", text:"Ai milă de mine, Dumnezeule, în bunătatea Ta! După îndurarea Ta cea mare, șterge fărădelegile mele!",
+   explain:"Un mod simplu de a începe o rugăciune de pocăință: cere mila Lui, nu încearcă să-ți explici sau justifici greșeala."},
+  {ref:"Psalmi 51:17", theme:"Pocăință", text:"Jertfele plăcute lui Dumnezeu sunt un duh zdrobit; Dumnezeule, Tu nu disprețuiești o inimă zdrobită și mâhnită.",
+   explain:"Nu trebuie să ai cuvinte perfecte pentru pocăință — o inimă sinceră, chiar zdrobită, e exact ce caută Dumnezeu."},
+  {ref:"Luca 15:18-19", theme:"Pocăință", text:"Tată, am păcătuit împotriva cerului și împotriva ta, și nu mai sunt vrednic să mă chem fiul tău.",
+   explain:"Fiul risipitor nu a așteptat să aibă totul rezolvat — s-a întors imediat ce și-a dat seama. Poți face la fel, oricând."},
+  {ref:"Marcu 1:15", theme:"Pocăință", text:"Pocăiți-vă și credeți în Evanghelie.",
+   explain:"Pocăința și credința merg împreună — nu e doar „părere de rău”, ci și o întoarcere spre încredere în El."},
+  {ref:"Matei 3:8", theme:"Pocăință", text:"Faceți dar roade vrednice de pocăința voastră.",
+   explain:"Pocăința adevărată se vede în timp — nu doar în cuvinte de azi, ci în schimbări reale, mici, pas cu pas."},
+  {ref:"2 Petru 3:9", theme:"Pocăință", text:"Domnul... are o îndelungă răbdare pentru voi, și dorește ca niciunul să nu piară, ci toți să vină la pocăință.",
+   explain:"Răbdarea lui Dumnezeu cu tine nu e semn de indiferență — e spațiu generos ca să te întorci la El."},
+  {ref:"Ezechiel 18:31", theme:"Pocăință", text:"Lepădați de la voi toate fărădelegile... și faceți-vă rost de o inimă nouă și un duh nou.",
+   explain:"Poți cere nu doar iertare pentru o faptă, ci o schimbare reală de direcție, de „inimă”, nu doar un regret trecător."},
+  {ref:"Psalmi 32:5", theme:"Pocăință", text:"Mi-am mărturisit... păcatul... și Tu ai iertat vina păcatului meu.",
+   explain:"Mărturisirea sinceră, fără să ascunzi nimic, e urmată aproape imediat de iertare — nu trebuie să „muncești” pentru ea."},
+  {ref:"Iacov 4:8-9", theme:"Pocăință", text:"Apropiați-vă de Dumnezeu, și El Se va apropia de voi. Curățați-vă mâinile, păcătoșilor; curățați-vă inima, oameni cu inima împărțită.",
+   explain:"Pocăința e o mișcare în doi timpi: te apropii tu, apoi El se apropie de tine — nu trebuie să faci totul singur/ă."},
+  {ref:"Proverbe 3:5-6", theme:"Încredere", text:"Încrede-te în Domnul din toată inima ta și nu te bizui pe înțelepciunea ta... El îți va netezi cărările.",
+   explain:"Nu trebuie să ai toate răspunsurile azi. Poți preda planurile tale, nu doar cererile."},
+  {ref:"Psalmi 37:5", theme:"Încredere", text:"Încredințează-ți soarta în mâna Domnului, încrede-te în El, și El va lucra.",
+   explain:"Încrederea nu înseamnă pasivitate — înseamnă să predai controlul, nu efortul."},
+  {ref:"Psalmi 20:7", theme:"Încredere", text:"Unii se bizuie pe carele, alții pe caii lor, dar noi ne bizuim pe Numele Domnului.",
+   explain:"Fiecare om se bizuie pe ceva — bani, planuri, oameni. Rugăciunea e o alegere conștientă de a te bizui pe El."},
+  {ref:"Naum 1:7", theme:"Încredere", text:"Domnul este bun; El este un loc de scăpare în ziua necazului; și cunoaște pe cei ce se încred în El.",
+   explain:"Încrederea nu e abstractă — Dumnezeu chiar îi cunoaște, personal, pe cei ce se încred în El."},
+  {ref:"Isaia 26:4", theme:"Încredere", text:"Încredeți-vă în Domnul pe vecie, căci Domnul Dumnezeu este Stânca veacurilor.",
+   explain:"Încrederea în Dumnezeu nu e ceva pentru o zi bună — e ceva construit pentru „pe vecie”, stabil în timp."},
+  {ref:"Psalmi 9:10", theme:"Încredere", text:"Cei ce cunosc Numele Tău se încred în Tine, căci Tu nu părăsești pe cei ce Te caută.",
+   explain:"Încrederea crește pe măsură ce Îl cunoști mai bine — nu e un salt orb, ci o relație care se adâncește."},
+  {ref:"Ieremia 17:7", theme:"Încredere", text:"Binecuvântat să fie omul care se încrede în Domnul și își pune încrederea în El!",
+   explain:"Încrederea în Dumnezeu nu e doar un sentiment plăcut — Biblia o numește direct o sursă de binecuvântare."},
+  {ref:"Psalmi 112:7", theme:"Încredere", text:"El nu se teme de vești rele, ci inima lui este tare, încrezătoare în Domnul.",
+   explain:"Încrederea nu te scutește de vești grele, dar îți dă o inimă stabilă când ele vin."},
+  {ref:"Numeri 6:24-26", theme:"Binecuvântare", text:"Domnul să te binecuvânteze și să te păzească! Domnul să facă să lumineze Fața Lui peste tine... și să-ți dea pacea!",
+   explain:"O binecuvântare frumoasă de rostit peste tine sau peste cei dragi la finalul rugăciunii."},
+  {ref:"Psalmi 121:7-8", theme:"Binecuvântare", text:"Domnul te păzește de orice rău, îți păzește sufletul. Domnul te păzește la plecare și la venire.",
+   explain:"O binecuvântare bună de rostit dimineața, înainte să ieși din casă spre ziua ta."},
+  {ref:"Deuteronom 28:6", theme:"Binecuvântare", text:"Vei fi binecuvântat la venirea ta, și vei fi binecuvântat la plecarea ta.",
+   explain:"Binecuvântarea acoperă tot — nu doar momentele mari, ci și micile veniri și plecări ale zilei."},
+  {ref:"Psalmi 67:1", theme:"Binecuvântare", text:"Dumnezeu să Se milostivească de noi și să ne binecuvânteze, să facă să lumineze peste noi Fața Lui!",
+   explain:"O rugăciune scurtă, bună de rostit pentru tine sau pentru familia ta la începutul zilei."},
+  {ref:"Efeseni 1:3", theme:"Binecuvântare", text:"Binecuvântat să fie Dumnezeu, Tatăl Domnului nostru Isus Hristos, care ne-a binecuvântat cu tot felul de binecuvântări duhovnicești.",
+   explain:"Multe binecuvântări sunt deja date, nu doar așteptate — poți mulțumi pentru ele, nu doar cere altele noi."},
+  {ref:"Psalmi 128:1", theme:"Binecuvântare", text:"Ferice de oricine se teme de Domnul și umblă pe căile Lui!",
+   explain:"Binecuvântarea nu e mereu spectaculoasă — vine adesea din alegeri simple, zilnice, de a-L urma."},
+  {ref:"Rut 2:4", theme:"Binecuvântare", text:"Domnul să fie cu voi! ... Domnul să te binecuvânteze!",
+   explain:"Un salut simplu, folosit acum mii de ani, pe care îl poți rosti și azi peste cineva drag."},
+  {ref:"3 Ioan 1:2", theme:"Binecuvântare", text:"Preaiubitule, doresc ca toate lucrurile tale să-ți meargă bine, și sănătatea ta să sporească tot așa cum sporește sufletul tău.",
+   explain:"O binecuvântare bună atât pentru trup, cât și pentru suflet — potrivită pentru cineva drag care trece prin ceva greu."},
+  {ref:"Psalmi 143:8", theme:"Dimineață", text:"Fă-mă să aud dimineața bunătatea Ta, căci mă încred în Tine!",
+   explain:"Un vers bun pentru începutul zilei — o cerere simplă înainte de a intra în agitația zilei."},
+  {ref:"Psalmi 5:3", theme:"Dimineață", text:"Doamne, dimineața asculți glasul meu; dimineața îmi îndrept rugăciunea către Tine și aștept.",
+   explain:"Rugăciunea de dimineață nu e doar o cerere, ci și o așteptare — te oprești și aștepți, nu doar vorbești."},
+  {ref:"Psalmi 30:5", theme:"Dimineață", text:"Plânsul poate să dureze toată noaptea, dar bucuria vine dimineața.",
+   explain:"Oricât de grea a fost noaptea sau ziua de ieri, dimineața aduce mereu posibilitatea unui nou început."},
+  {ref:"Psalmi 90:14", theme:"Dimineață", text:"Satură-ne în fiecare dimineață cu bunătatea Ta, ca să putem sări de bucurie și să ne veselim în toate zilele noastre!",
+   explain:"O cerere bună pentru primele minute ale zilei: nu doar putere pentru ce urmează, ci și bucurie reală."},
+  {ref:"Psalmi 59:16", theme:"Dimineață", text:"Iar eu voi cânta puterea Ta; da, dis-de-dimineață, voi lăuda bunătatea Ta.",
+   explain:"Poți alege să începi ziua cu laudă, înainte de a ști cum va decurge — nu ca reacție, ci ca decizie."},
+  {ref:"Marcu 1:35", theme:"Dimineață", text:"Dimineața, pe când era încă întuneric de tot, Isus S-a sculat, a ieșit, și S-a dus într-un loc pustiu. Și Se ruga acolo.",
+   explain:"Chiar Isus, cu un program încărcat, a făcut timp de rugăciune dimineața devreme — un exemplu simplu de urmat."},
+  {ref:"Psalmi 88:13", theme:"Dimineață", text:"Eu, Doamne, strig către Tine după ajutor, dis-de-dimineață rugăciunea mea se-nalță la Tine.",
+   explain:"Dimineața nu trebuie să fie mereu senină ca să te rogi — poți începe ziua chiar și dintr-un loc greu."},
+  {ref:"Isaia 33:2", theme:"Dimineață", text:"Doamne, ai milă de noi! Noi nădăjduim în Tine. Fii ajutorul nostru în fiecare dimineață, și izbăvirea noastră la vreme de necaz!",
+   explain:"O rugăciune scurtă și bună de repetat în fiecare dimineață, mai ales în perioade grele."},
+];
+
+let homeVerseIdx = Math.floor(Math.random()*verses.length);
+
+function renderHomeVerse(){
+  const v = verses[homeVerseIdx];
+  document.getElementById('home-verse-text').textContent = '"' + v.text + '"';
+  document.getElementById('home-verse-ref').textContent = v.ref;
+  document.getElementById('home-verse-explain').textContent = v.explain;
+}
+function newHomeVerse(){
+  let idx;
+  do{ idx = Math.floor(Math.random()*verses.length); }while(idx===homeVerseIdx && verses.length>1);
+  homeVerseIdx = idx;
+  renderHomeVerse();
+}
+renderHomeVerse();
+
+/* ---------- TABS ---------- */
+function goTab(name){
+  ['home','prayer','bible'].forEach(n=>{
+    document.getElementById('view-'+n).classList.toggle('active', n===name);
+    document.getElementById('tab-'+n).classList.toggle('active', n===name);
+  });
+}
+
+/* ---------- TIMER ---------- */
+const R = 108;
+const CIRC = 2*Math.PI*R;
+const ringFg = document.getElementById('ring-fg');
+ringFg.style.strokeDasharray = CIRC;
+ringFg.style.strokeDashoffset = 0;
+
+let totalSeconds = 5*60;
+let remaining = totalSeconds;
+let timerId = null;
+let running = false;
+let endTimestamp = null; // epoch ms cand ar trebui sa se termine timer-ul
+let msgIdx = 0;
+
+const breatheMsgs = [
+  "Respiră adânc... inspiră... expiră.",
+  "Mulțumește pentru o zi nouă.",
+  "Adu-ți aminte de cineva drag și roagă-te pentru el.",
+  "Lasă grijile jos, pentru câteva clipe.",
+  "Ascultă în liniște, fără să te grăbești.",
+  "Cere înțelepciune pentru ce urmează azi."
+];
+
+function fmt(s){
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return m+':'+sec;
+}
+
+function colorForProgress(p){
+  // p: 0 (start) -> 1 (end). Sunrise sweep: dusk purple -> pink -> amber
+  if(p < 0.5){
+    return lerpColor('#3B2667','#FF6F91', p/0.5);
+  } else {
+    return lerpColor('#FF6F91','#FFC93C', (p-0.5)/0.5);
+  }
+}
+function lerpColor(a,b,t){
+  const ah=a.replace('#',''), bh=b.replace('#','');
+  const ar=parseInt(ah.substring(0,2),16), ag=parseInt(ah.substring(2,4),16), ab=parseInt(ah.substring(4,6),16);
+  const br=parseInt(bh.substring(0,2),16), bg=parseInt(bh.substring(2,4),16), bb=parseInt(bh.substring(4,6),16);
+  const r=Math.round(ar+(br-ar)*t), g=Math.round(ag+(bg-ag)*t), bl=Math.round(ab+(bb-ab)*t);
+  return 'rgb('+r+','+g+','+bl+')';
+}
+
+function updateRing(){
+  const elapsed = totalSeconds - remaining;
+  const p = totalSeconds>0 ? elapsed/totalSeconds : 0;
+  ringFg.style.strokeDashoffset = CIRC*(1-p);
+  ringFg.style.stroke = colorForProgress(p);
+  document.getElementById('ring-num').textContent = fmt(remaining);
+}
+
+function setDuration(min){
+  if(running) return;
+  totalSeconds = min*60;
+  remaining = totalSeconds;
+  document.querySelectorAll('#dur-chips .chip').forEach(c=>{
+    c.classList.toggle('active', parseInt(c.dataset.min)===min);
+  });
+  document.getElementById('ring-lbl').textContent = 'gata de start';
+  updateRing();
+}
+
+function playChime(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq,i)=>{
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = freq;
+      g.gain.value = 0.0001;
+      o.connect(g); g.connect(ctx.destination);
+      const start = ctx.currentTime + i*0.28;
+      g.gain.exponentialRampToValueAtTime(0.15, start+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, start+1.1);
+      o.start(start);
+      o.stop(start+1.2);
+    });
+  }catch(e){}
+}
+
+/* ---------- MUZICA INSTRUMENTALA (mutat pe buton extern de cautare YouTube) ---------- */
+
+function finishPrayer(){
+  clearInterval(timerId);
+  running = false;
+  remaining = 0;
+  updateRing();
+  document.getElementById('ring-lbl').textContent = 'finalizat 🙏';
+  document.getElementById('breathe-text').textContent = 'Amin. Dumnezeu a ascultat aceste 5 minute cu tine.';
+  document.getElementById('startBtn').textContent = 'Start';
+  playChime();
+}
+
+function tick(){
+  if(!running) return;
+  const secsLeft = Math.max(0, Math.round((endTimestamp - Date.now())/1000));
+  remaining = secsLeft;
+  updateRing();
+
+  const elapsed = totalSeconds - remaining;
+  const msgEvery = Math.max(1, Math.floor(totalSeconds / breatheMsgs.length));
+  const newMsgIdx = Math.min(breatheMsgs.length-1, Math.floor(elapsed / msgEvery));
+  if(newMsgIdx !== msgIdx){
+    msgIdx = newMsgIdx;
+    document.getElementById('breathe-text').textContent = breatheMsgs[msgIdx];
+  }
+
+  if(remaining<=0){
+    finishPrayer();
+  }
+}
+
+function toggleTimer(){
+  if(running){
+    // pauza: fixeaza remaining la valoarea exacta ramasa
+    remaining = Math.max(0, Math.round((endTimestamp - Date.now())/1000));
+    running = false;
+    clearInterval(timerId);
+    document.getElementById('startBtn').textContent = 'Continuă';
+    document.getElementById('ring-lbl').textContent = 'pauză';
+    return;
+  }
+  running = true;
+  document.getElementById('startBtn').textContent = 'Pauză';
+  document.getElementById('ring-lbl').textContent = 'în rugăciune';
+  msgIdx = 0;
+  document.getElementById('breathe-text').textContent = breatheMsgs[0];
+  endTimestamp = Date.now() + remaining*1000;
+  tick();
+  timerId = setInterval(tick, 1000);
+}
+
+// Cand revii pe acest tab (ex. dupa ce ai deschis YouTube in alt tab), recalculeaza
+// imediat timpul ramas dupa ceasul real, in loc sa astepti urmatorul tick al setInterval
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState === 'visible' && running){
+    tick();
+  }
+});
+
+function resetTimer(){
+  running = false;
+  clearInterval(timerId);
+  remaining = totalSeconds;
+  updateRing();
+  document.getElementById('startBtn').textContent = 'Start';
+  document.getElementById('ring-lbl').textContent = 'gata de start';
+  document.getElementById('breathe-text').textContent = '';
+}
+updateRing();
+
+/* ---------- BIBLIA ---------- */
+const themes = ['Toate', ...Array.from(new Set(verses.map(v=>v.theme)))];
+let activeTheme = 'Toate';
+
+function renderThemeChips(){
+  const holder = document.getElementById('theme-chips');
+  holder.innerHTML = '';
+  themes.forEach(t=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (t===activeTheme ? ' active' : '');
+    chip.textContent = t;
+    chip.onclick = ()=>{ activeTheme = t; renderThemeChips(); renderBible(); };
+    holder.appendChild(chip);
+  });
+}
+
+function renderBible(){
+  const q = document.getElementById('bibleSearch').value.toLowerCase().trim();
+  const list = document.getElementById('bible-list');
+  list.innerHTML = '';
+  const filtered = verses.filter(v=>{
+    const matchesTheme = activeTheme==='Toate' || v.theme===activeTheme;
+    const matchesQuery = !q || v.text.toLowerCase().includes(q) || v.ref.toLowerCase().includes(q) || v.theme.toLowerCase().includes(q) || v.explain.toLowerCase().includes(q);
+    return matchesTheme && matchesQuery;
+  });
+  if(filtered.length===0){
+    list.innerHTML = '<p style="color:#fff;text-align:center;opacity:.85;">Niciun verset găsit. Încearcă alt cuvânt.</p>';
+    return;
+  }
+  filtered.forEach((v)=>{
+    const item = document.createElement('div');
+    item.className = 'bible-item';
+    item.innerHTML = `
+      <div class="ref">${v.ref} · ${v.theme}</div>
+      <div class="txt">"${v.text}"</div>
+      <div class="exp">${v.explain}</div>
+      <div class="actions">
+        <button class="small-ghost" data-act="toggle">Vezi explicația</button>
+        <button class="small-use" data-act="use">Folosește azi</button>
+      </div>
+    `;
+    const expEl = item.querySelector('.exp');
+    item.querySelector('[data-act="toggle"]').onclick = (e)=>{
+      expEl.classList.toggle('show');
+      e.target.textContent = expEl.classList.contains('show') ? 'Ascunde explicația' : 'Vezi explicația';
+    };
+    item.querySelector('[data-act="use"]').onclick = ()=>{
+      homeVerseIdx = verses.indexOf(v);
+      renderHomeVerse();
+      goTab('home');
+    };
+    list.appendChild(item);
+  });
+}
+renderThemeChips();
+renderBible();
+</script>
+</body>
+</html>
